@@ -12,7 +12,7 @@
 
 **macOS 27**
 1. In Finder, press **Cmd + K**.
-2. Enter `smb://169.254.30.40` (using your PC's address) and click **Connect**.
+2. Enter `smb://169.254.XX.4XX` (using your PC's address) and click **Connect**.
 3. Choose **Registered User**, then enter `macshare` and the password you made up.
 4. Pick the shared folder, select your files, and drag them to a folder on your Mac.
 
