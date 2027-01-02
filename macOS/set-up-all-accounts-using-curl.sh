@@ -40,9 +40,9 @@
 
 # 1. Login layout
 GET_LOGIN_SCREEN="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/better-login-layout/main/better-login-layout.sh"
-GET_USER_LAYOUTS="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/fix-login-layout/match-other-user-layouts-to-current.sh"
-GET_BETTERDISPLAY="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/fix-login-layout/match-other-user-betterdisplay-to-current.sh"
-GET_DESKTOP_DOCK="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/fix-login-layout/match-other-user-desktop-dock-to-current.sh"
+GET_USER_LAYOUTS="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/match-other-account-layouts-to-current/match-other-user-layouts-to-current.sh"
+GET_BETTERDISPLAY="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/match-other-account-layouts-to-current/match-other-user-betterdisplay-to-current.sh"
+GET_DESKTOP_DOCK="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/match-other-account-layouts-to-current/match-other-user-desktop-dock-to-current.sh"
 
 # 2. Mouse apps
 GET_BETTERTOUCHTOOL="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/match-other-user-mouse-apps-to-current/match-other-user-bettertouchtool-to-current.sh"
