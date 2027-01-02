@@ -1,6 +1,6 @@
 # Custom Path export for homebrew where "brewadmin" is a shared homebrew account
-export PATH="/opt/homebrew/bin:$PATH"
-alias brew='sudo -H -u brewadmin /opt/homebrew/bin/brew'
+# export PATH="/opt/homebrew/bin:$PATH"
+# alias brew='sudo -H -u brewadmin /opt/homebrew/bin/brew'
 
 # Use nano for Ctrl+X Ctrl+E and other programs that open an editor.
 # export VISUAL=nano
