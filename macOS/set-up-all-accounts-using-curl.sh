@@ -2,12 +2,12 @@
 # Downloads the macOS scripts from the GitHub repos below and runs them in order, so the
 # login screen and the other accounts on this Mac match the admin account that runs this.
 #
-#   bash set-up-all-accounts.sh           show what would change, ask, then apply it
-#   bash set-up-all-accounts.sh --check   only show what would change
+#   bash set-up-all-accounts-using-curl.sh           show what would change, ask, then apply it
+#   bash set-up-all-accounts-using-curl.sh --check   only show what would change
 #
 # Add account names to limit it to those, for example:
 #
-#   bash set-up-all-accounts.sh --check alice bob
+#   bash set-up-all-accounts-using-curl.sh --check alice bob
 #
 # What it does, in this order:
 #   1. Login layout   login screen layout and wallpaper, other accounts' layouts,
@@ -28,7 +28,7 @@
 #
 # It runs whatever is in the repos. To stay on a version of os-hardware-n-networking you
 # have read, use its commit ID. For better-login-layout, edit its address below.
-#   REF=<commit> bash set-up-all-accounts.sh
+#   REF=<commit> bash set-up-all-accounts-using-curl.sh
 
 # ---------------------------------------------------------------------------------------
 # Downloads, in the order they are used

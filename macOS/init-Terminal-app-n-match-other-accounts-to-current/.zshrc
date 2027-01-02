@@ -32,4 +32,6 @@ paste-on-new-line() {
   LBUFFER+=$pasted
 }
 zle -N bracketed-paste paste-on-new-line
-eval "$(fnm env --use-on-cd --shell zsh)"
+if command -v fnm >/dev/null; then
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
