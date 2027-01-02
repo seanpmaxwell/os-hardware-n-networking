@@ -1,5 +1,5 @@
 #!/bin/bash
-# Downloads the macOS scripts from the GitHub repo below and runs them in order, so the
+# Downloads the macOS scripts from the GitHub repos below and runs them in order, so the
 # login screen and the other accounts on this Mac match the admin account that runs this.
 #
 #   bash set-up-all-accounts.sh           show what would change, ask, then apply it
@@ -10,8 +10,8 @@
 #   bash set-up-all-accounts.sh --check alice bob
 #
 # What it does, in this order:
-#   1. Login layout   login screen layout, other accounts' layouts, BetterDisplay,
-#                     Desktop & Dock, login wallpaper
+#   1. Login layout   login screen layout and wallpaper, other accounts' layouts,
+#                     BetterDisplay, Desktop & Dock
 #   2. Mouse apps     BetterTouchTool, iRightMouse Pro
 #   3. Terminal       puts .zshrc and terminal-theme.terminal in your home folder, makes
 #                     the theme your default, then copies both to the other accounts.
@@ -26,7 +26,8 @@
 # To undo a part, run that script with --undo. They don't share one undo, because each
 # only makes a backup when it changes something.
 #
-# It runs whatever is in the repo. To stay on a version you have read, use its commit ID:
+# It runs whatever is in the repos. To stay on a version of os-hardware-n-networking you
+# have read, use its commit ID. For better-login-layout, edit its address below.
 #   REF=<commit> bash set-up-all-accounts.sh
 
 # ---------------------------------------------------------------------------------------
@@ -38,11 +39,10 @@
 # ---------------------------------------------------------------------------------------
 
 # 1. Login layout
-GET_LOGIN_LAYOUT="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/fix-login-layout/match-login-layout-to-current.sh"
+GET_LOGIN_SCREEN="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/better-login-layout/main/better-login-layout.sh"
 GET_USER_LAYOUTS="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/fix-login-layout/match-other-user-layouts-to-current.sh"
 GET_BETTERDISPLAY="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/fix-login-layout/match-other-user-betterdisplay-to-current.sh"
 GET_DESKTOP_DOCK="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/fix-login-layout/match-other-user-desktop-dock-to-current.sh"
-GET_LOGIN_WALLPAPER="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/fix-login-layout/fix-login-wallpaper.sh"
 
 # 2. Mouse apps
 GET_BETTERTOUCHTOOL="curl -fsSLO https://raw.githubusercontent.com/seanpmaxwell/os-hardware-n-networking/main/macOS/match-other-user-mouse-apps-to-current/match-other-user-bettertouchtool-to-current.sh"
@@ -76,13 +76,12 @@ skip() {
 
 # Steps 1 and 2. $@ is --check or nothing
 layout_and_mouse() {
-  step "Login screen layout" "match-login-layout-to-current.sh" --resolution "$@"
+  step "Login screen" "better-login-layout.sh" "$@"
   step "Other accounts' monitor layouts" "match-other-user-layouts-to-current.sh" "$@" "${NAMES[@]}"
   if defaults read pro.betterdisplay.BetterDisplay >/dev/null 2>&1
   then step "BetterDisplay" "match-other-user-betterdisplay-to-current.sh" "$@" "${NAMES[@]}"
   else skip "BetterDisplay"; fi
   step "Desktop & Dock" "match-other-user-desktop-dock-to-current.sh" "$@" "${NAMES[@]}"
-  step "Login wallpaper" "fix-login-wallpaper.sh" "$@"
 
   if [ -d "$HOME/Library/Application Support/BetterTouchTool" ]
   then step "BetterTouchTool" "match-other-user-bettertouchtool-to-current.sh" "$@" "${NAMES[@]}"
@@ -127,7 +126,7 @@ theme_exists() { osascript -e "tell application \"Terminal\" to exists settings 
 
 main() {
   CHECKING=0; ONLY_CHECK=0; NAMES=(); SUMMARY=(); problems=0
-  local arg cmd f pid answer lost from="/main/" to="/$REF/"
+  local arg cmd f pid answer lost from="/os-hardware-n-networking/main/" to="/os-hardware-n-networking/$REF/"
   for arg in "$@"; do
     case "$arg" in
       --check) ONLY_CHECK=1 ;;
@@ -160,7 +159,7 @@ main() {
   TMP=$(mktemp -d) || die "could not make a temporary folder."
   trap 'rm -rf "$TMP"' EXIT
   echo "Downloading..."
-  for cmd in "$GET_LOGIN_LAYOUT" "$GET_USER_LAYOUTS" "$GET_BETTERDISPLAY" "$GET_DESKTOP_DOCK" "$GET_LOGIN_WALLPAPER" \
+  for cmd in "$GET_LOGIN_SCREEN" "$GET_USER_LAYOUTS" "$GET_BETTERDISPLAY" "$GET_DESKTOP_DOCK" \
              "$GET_BETTERTOUCHTOOL" "$GET_IRIGHTMOUSE" "$GET_ZSHRC" "$GET_TERMINAL_THEME" "$GET_USER_TERMINALS"; do
     cmd=${cmd/$from/$to}
     (cd "$TMP" && $cmd) || die "this download failed, so nothing was changed: $cmd"
