@@ -1,4 +1,4 @@
-Run these with:
+Run these with check first:
 
 ```
 bash match-other-user-bettertouchtool-to-current.sh --check
