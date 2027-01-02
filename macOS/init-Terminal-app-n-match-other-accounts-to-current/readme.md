@@ -1,0 +1,3 @@
+- place .zshrc in the home directory
+- run 
+- run `source .zshrc`
